@@ -1,1 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Кнопка запуска</title>
+</head>
+<body>
+  <h1>Нажми кнопку</h1>
+  <button onclick="startProcess()">🚀 Запустить процесс</button>
+  <p id="status"></p>
 
+  <script>
+    function startProcess() {
+      fetch("/start-process", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        }
+      })
+      .then((res) => res.json())
+      .then((data) => {
+        document.getElementById("status").textContent = data.message;
+      })
+      .catch((err) => {
+        document.getElementById("status").textContent = "Ошибка: " + err;
+      });
+    }
+  </script>
+</body>
+</html>
